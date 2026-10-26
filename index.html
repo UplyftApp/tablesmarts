@@ -8,7 +8,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Condensed:wght@400;700;900&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -1251,6 +1250,20 @@
     }
     .ad-dev-restore.ad-restore-visible { opacity: 1; pointer-events: auto; }
     .ad-dev-restore:hover { background: rgba(173,255,47,0.18); }
+
+    /* ── Game Over Overlay ── */
+    .gameover-overlay {
+      display: none; position: fixed; inset: 0;
+      background: var(--bg); z-index: 300;
+      flex-direction: column; align-items: center;
+      justify-content: center; text-align: center;
+      padding: 40px;
+    }
+    .gameover-overlay.show { display: flex; }
+    .gameover-emoji { font-size: 4rem; margin-bottom: 16px; }
+    .gameover-title { font-size: 1.6rem; font-weight: 900; color: var(--lime); margin-bottom: 12px; font-family: 'Orbitron', sans-serif; }
+    .gameover-score { font-size: 1.1rem; color: var(--text); margin-bottom: 32px; line-height: 1.8; }
+    .gameover-btns  { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
   </style>
 
   <!-- Google tag (gtag.js) -->
@@ -2099,10 +2112,15 @@ const QUESTIONS = {
       {q:"What company makes electric cars called Tesla?",                a:["Tesla, Inc.","Amazon","Google","Apple"]},
       {q:"What does DNA stand for?",                                      a:["Deoxyribonucleic acid","Diribonucleic acid","Deoxyribose acid","Dynamic Nucleotide Acid"]},
       {q:"What is the outermost layer of the Earth called?",              a:["Crust","Mantle","Core","Lithosphere"]},
-      {q:"How many bones are in the adult human body?",                   a:["206","186","226","256"]},
       {q:"What is photosynthesis?",                                       a:["The process plants use to convert sunlight into food","The way animals digest food","The evaporation of water from leaves","The process of plant respiration"]},
       {q:"What is the name of SpaceX's main reusable orbital rocket?",   a:["Falcon 9","Starship","Atlas V","Delta IV"]},
       {q:"What is 'gravity'?",                                            a:["A force that attracts objects with mass toward each other","A magnetic force between planets","The push that keeps planets in orbit","A property of light bending around planets"]},
+      {q:"What is the chemical symbol for sodium?",                       a:["Na","So","Sd","S"]},
+      {q:"What are the three most common states of matter?",             a:["Solid, liquid, and gas","Plasma, solid, and liquid","Gas, plasma, and energy","Solid, gas, and plasma"]},
+      {q:"What is the chemical symbol for potassium?",                   a:["K","Po","Pt","P"]},
+      {q:"What do we call a substance that speeds up a chemical reaction without being used up?", a:["A catalyst","A reagent","An enzyme (in biology)","A solvent"]},
+      {q:"What does it mean when a chemical reaction is 'exothermic'?",  a:["It releases heat or energy to its surroundings","It absorbs heat from its surroundings","It produces light instead of heat","It only occurs at very high temperatures"]},
+      {q:"What is the difference between an acid and a base?",           a:["Acids donate hydrogen ions (H⁺) and taste sour; bases accept H⁺ and feel slippery","Acids are liquid; bases are solid","Acids are dangerous; bases are safe","Acids have a pH above 7; bases below 7"]},
     ],
     medium: [
       {q:"What is the chemical symbol for gold?",                     a:["Au","Go","Gd","Ag"]},
@@ -2115,7 +2133,6 @@ const QUESTIONS = {
       {q:"At what temperature does water boil at sea level (°C)?",    a:["100°C","90°C","110°C","80°C"]},
       {q:"What element is a diamond made of?",                        a:["Carbon","Silicon","Quartz","Graphite"]},
       {q:"What is the pH of pure water?",                             a:["7","6","8","5"]},
-      {q:"What does DNA stand for?",                                  a:["Deoxyribonucleic acid","Diribonucleic acid","Deoxyribose acid","Dinucleotide acid"]},
       {q:"What is the atomic number of carbon?",                      a:["6","8","12","14"]},
       {q:"What law states every action has an equal and opposite reaction?", a:["Newton's Third Law","Newton's First Law","Newton's Second Law","Hooke's Law"]},
       {q:"What is the process called when a solid turns directly into a gas?", a:["Sublimation","Evaporation","Condensation","Deposition"]},
@@ -2149,6 +2166,12 @@ const QUESTIONS = {
       {q:"What is Neuralink developing?",                                  a:["Brain-computer interface implants allowing direct communication between the brain and computers","Artificial hearts powered by brain signals","A neural network chip for smartphones","Non-invasive brain scanning technology"]},
       {q:"What is the speed of light in a vacuum (rounded)?",             a:["299,792 km/s (~300,000 km/s)","150,000 km/s","500,000 km/s","186,000 km/s"]},
       {q:"What year did SpaceX first successfully land a reusable orbital rocket booster?", a:["2015","2012","2018","2010"]},
+      {q:"What are isotopes?",                                               a:["Atoms of the same element with the same number of protons but different numbers of neutrons","Two different elements with the same atomic mass","Molecules with the same formula but different structures","Atoms that have gained or lost electrons"]},
+      {q:"What does 'oxidation' mean in chemistry?",                         a:["The loss of electrons from an atom or molecule","The addition of oxygen only","A reaction that produces heat","The formation of rust specifically"]},
+      {q:"What is the difference between ionic and covalent bonds?",         a:["Ionic bonds form by transferring electrons between atoms; covalent bonds form by sharing electrons","Ionic bonds are stronger than covalent bonds always","Covalent bonds only form between metals","Ionic bonds occur only in water solutions"]},
+      {q:"What is Avogadro's number and what is it used for?",               a:["6.022 × 10²³ — the number of atoms, molecules, or particles in one mole of a substance","The number of protons in one gram of hydrogen","The mass of one molecule in grams","The number of electrons in a standard atom"]},
+      {q:"What is the difference between a physical change and a chemical change?", a:["Physical changes alter form without changing composition (e.g., melting ice); chemical changes produce new substances (e.g., burning wood)","Physical changes are reversible; chemical changes are always irreversible","Physical changes involve heat; chemical changes do not","Chemical changes only occur in laboratories"]},
+      {q:"What is the pH scale and what does a pH of 7 indicate?",           a:["A scale from 0–14 measuring acidity/alkalinity; pH 7 is neutral (pure water), below 7 is acidic, above 7 is basic","A scale measuring temperature during chemical reactions","A measure of reaction speed; 7 means medium speed","A scale for electrical conductivity of solutions"]},
     ],
     hard: [
       {q:"What is Avogadro's number (approximately)?",               a:["6.022 × 10²³","3.14 × 10²³","9.81 × 10²³","1.6 × 10¹⁹"]},
@@ -2195,6 +2218,13 @@ const QUESTIONS = {
       {q:"What is the Alcubierre drive concept?",                       a:["A proposed FTL drive that warps spacetime — contracting space ahead of a craft and expanding it behind — requiring exotic matter","A theoretical ion drive using quantum propulsion","A wormhole-based transport method","A rotating magnetic field drive for near-light-speed travel"]},
       {q:"What is 'RLHF' and why is it central to modern AI model training?", a:["Reinforcement Learning from Human Feedback — it fine-tunes models to be more helpful, harmless, and honest by learning from human comparisons","A method of training AI entirely from raw internet data","A technique to speed up LLM inference using human-curated examples","A reward system where AI rates its own responses"]},
       {q:"What does 'LiDAR' stand for?",                                a:["Light Detection And Ranging","Laser Infrared Detection and Ranging","Light Imaging Detection and Recording","Laser Inertial Detection and Ranging"]},
+      {q:"What is Le Chatelier's Principle?",                           a:["If a system at equilibrium is disturbed, it shifts to counteract the disturbance and restore equilibrium","Chemical reactions always proceed until all reactants are consumed","Catalysts shift equilibrium toward the products","Exothermic reactions are always reversible at equilibrium"]},
+      {q:"What is 'activation energy' (Ea) in chemistry?",             a:["The minimum energy required for a chemical reaction to begin — catalysts work by lowering this barrier","The total energy released by a reaction","The energy difference between reactants and products","The heat of combustion per mole of fuel"]},
+      {q:"What is chirality in organic chemistry?",                     a:["A molecule is chiral if it has a non-superimposable mirror image (like left and right hands) — critically important in pharmacology where mirror-image drugs can have opposite effects","A molecule that rotates polarised light in either direction without having mirror images","The symmetry of a benzene ring","The ability of a molecule to exist in both acidic and basic forms"]},
+      {q:"What is a free radical and why are they relevant to biology?", a:["A highly reactive atom or molecule with an unpaired electron — they damage DNA, proteins, and lipids; antioxidants neutralise them, which is why they're linked to aging and cancer","An atom that has lost all its electrons","A molecule with no hydrogen atoms","A charged ion that reacts in acidic environments only"]},
+      {q:"What is electronegativity and which element has the highest?", a:["Electronegativity measures an atom's tendency to attract shared electrons in a bond — fluorine (F) is the most electronegative element on the periodic table","The ease with which an atom loses electrons — oxygen is the highest","The charge of an ion in solution — chlorine is the highest","The bond strength between two identical atoms — nitrogen is the highest"]},
+      {q:"What is Gibbs free energy (ΔG) and what determines spontaneity?", a:["ΔG = ΔH − TΔS; a reaction is spontaneous when ΔG is negative — meaning it releases usable energy under constant temperature and pressure","Gibbs energy equals temperature times entropy; spontaneous reactions always release heat","The total heat content of a reaction; negative ΔG means heat is absorbed","An energy value that measures only entropy changes in a reaction"]},
+      {q:"What is VSEPR theory used for in chemistry?",                 a:["Predicting the 3D shape of molecules by minimizing repulsion between electron pairs around a central atom","Calculating the energy required to break covalent bonds","Predicting reaction rates based on molecular geometry","Determining which atoms form ionic vs covalent bonds"]},
     ],
   },
 
@@ -2221,7 +2251,6 @@ const QUESTIONS = {
       {q:"Who was the first American to orbit the Earth?",            a:["John Glenn","Alan Shepard","Neil Armstrong","Buzz Aldrin"]},
       {q:"What empire was Julius Caesar a leader of?",                a:["Roman Empire","Greek Empire","Ottoman Empire","Byzantine Empire"]},
       {q:"In what year did the first moon landing take place?",          a:["1969","1967","1971","1972"]},
-      {q:"Who was the first President of the United States?",            a:["George Washington","Thomas Jefferson","John Adams","Benjamin Franklin"]},
       {q:"What was the name of the ship that brought the Pilgrims to America in 1620?", a:["Mayflower","Endeavour","Santa María","Victory"]},
       {q:"What country did the United States gain independence from?",   a:["Great Britain","France","Spain","Portugal"]},
       {q:"Which ancient wonder was located in Alexandria, Egypt?",       a:["The Lighthouse of Alexandria","The Colossus of Rhodes","The Hanging Gardens","The Statue of Zeus"]},
@@ -2242,7 +2271,6 @@ const QUESTIONS = {
       {q:"Which ancient civilisation created the first written legal code?", a:["Sumerians (Code of Ur-Nammu / Code of Hammurabi)","Egyptians","Greeks","Romans"]},
       {q:"What year did the Soviet Union collapse?",                     a:["1991","1989","1985","1993"]},
       {q:"Who was Nelson Mandela?",                                      a:["Anti-apartheid activist who became South Africa's first democratically elected president","A leader of the African National Congress who was assassinated","An independence leader who freed Zimbabwe","A South African civil rights leader who never held office"]},
-      {q:"What were the Crusades?",                                      a:["Religious wars launched by European Christians to reclaim the Holy Land from Muslim rule","Trade wars between Italian city-states","Battles between Rome and Carthage","Viking raids across northern Europe"]},
       {q:"What is the significance of the year 1066 in English history?", a:["The Norman Conquest — William the Conqueror defeated Harold II at the Battle of Hastings","England united the kingdoms of Mercia and Northumbria","The signing of the Magna Carta","The Black Death arrived in England"]},
     ],
     medium: [
@@ -2553,7 +2581,6 @@ const QUESTIONS = {
       {q:"What is the 'Fosbury Flop' technique used in?",             a:["High jump","Long jump","Pole vault","Triple jump"]},
       {q:"Which swimmer has won the most total Olympic medals (combined)?", a:["Michael Phelps (28 medals)","Mark Spitz","Ryan Lochte","Natalie Coughlin"]},
       {q:"What is the maximum number of clubs a golfer may carry in a tournament round?", a:["14","12","16","10"]},
-      {q:"In which sport does the winner of 'The Ashes' series compete?", a:["Cricket (England vs Australia)","Rugby","Field Hockey","Tennis"]},
       {q:"In F1, what is the DRS zone?",                                  a:["A section of track where the Drag Reduction System (rear wing open) is permitted to aid overtaking","A pit lane entry zone where speed is unrestricted","A section where tire changes are mandatory","A zone where safety car rules apply"]},
       {q:"What is the 'Elo rating system' used for in sports?",           a:["Quantifying relative skill levels of players or teams, originally developed for chess","Measuring athletic performance in Olympic events","Ranking teams by points and goal difference","Predicting injury risk from workload data"]},
       {q:"What is the 'Pythagorean expectation' in baseball analytics?",  a:["A formula estimating a team's win% from runs scored vs. runs allowed, inspired by the Pythagorean theorem","The expected batting average based on contact quality","A method to predict home run output from swing speed","A sabermetric formula for measuring fielding efficiency"]},
@@ -2607,7 +2634,6 @@ const QUESTIONS = {
       {q:"What is the capital of Mexico?",                               a:["Mexico City","Guadalajara","Monterrey","Tijuana"]},
       {q:"Which river runs through Egypt?",                              a:["The Nile","The Congo","The Zambezi","The Niger"]},
       {q:"What is the currency of the European Union?",                  a:["Euro","Pound","Franc","Mark"]},
-      {q:"Which country has the most people as of 2024?",                a:["India","China","United States","Indonesia"]},
       {q:"What is the largest city in Africa by population?",            a:["Lagos, Nigeria","Cairo, Egypt","Kinshasa, DR Congo","Johannesburg, South Africa"]},
       {q:"In which country is the Amazon River primarily located?",      a:["Brazil","Peru","Colombia","Bolivia"]},
       {q:"What is the capital of South Africa's legislative branch?",    a:["Cape Town","Pretoria","Johannesburg","Bloemfontein"]},
@@ -2632,7 +2658,6 @@ const QUESTIONS = {
       {q:"What is the capital of Egypt?",                             a:["Cairo","Alexandria","Luxor","Giza"]},
       {q:"Which mountain range runs through the center of Italy?",    a:["The Apennines","The Alps","The Dolomites","The Carpathians"]},
       {q:"Which ocean is the saltiest on average?",                   a:["Atlantic Ocean","Pacific Ocean","Indian Ocean","Arctic Ocean"]},
-      {q:"What is the capital of Mexico?",                            a:["Mexico City","Guadalajara","Monterrey","Puebla"]},
       {q:"Which country contains the most of the Amazon River?",      a:["Brazil","Peru","Colombia","Venezuela"]},
       {q:"What is the capital of Pakistan?",                             a:["Islamabad","Karachi","Lahore","Rawalpindi"]},
       {q:"Which sea separates Europe from Africa at its narrowest point?", a:["The Mediterranean Sea (Strait of Gibraltar)","The Red Sea","The Black Sea","The Adriatic Sea"]},
@@ -2649,7 +2674,6 @@ const QUESTIONS = {
       {q:"What is the approximate population of the world as of 2024?",  a:["About 8.1 billion","About 7 billion","About 9 billion","About 10 billion"]},
       {q:"Which country has the most UNESCO World Heritage Sites?",      a:["Italy","China","Spain","Germany"]},
       {q:"What is the 'Fertile Crescent'?",                              a:["A region in the Middle East (Mesopotamia to the Nile) considered the cradle of civilization","A farming region in the Nile Delta only","The agricultural heartland of ancient China","A river valley system in the Indus region"]},
-      {q:"What is the deepest lake in the world?",                       a:["Lake Baikal, Russia","Lake Tanganyika","Caspian Sea","Lake Superior"]},
       {q:"What is the capital of Saudi Arabia?",                         a:["Riyadh","Jeddah","Mecca","Medina"]},
       {q:"What is the world's largest desert (including cold deserts)?", a:["Antarctica","Sahara","Arabian Desert","Arctic Desert"]},
       {q:"In which country is the Atacama Desert — the driest non-polar desert?", a:["Chile","Peru","Bolivia","Argentina"]},
@@ -2671,8 +2695,6 @@ const QUESTIONS = {
       {q:"Which city sits on two continents?",                        a:["Istanbul (Europe and Asia)","Cairo","Moscow","Athens"]},
       {q:"What is the driest non-polar desert in the world?",         a:["The Atacama Desert","The Sahara","The Arabian Desert","Death Valley"]},
       {q:"What world's deepest ocean trench is in the Pacific?",      a:["Challenger Deep in the Mariana Trench","Puerto Rico Trench","Java Trench","Philippine Trench"]},
-      {q:"What is the 'Fertile Crescent'?",                          a:["A region in the Middle East considered the cradle of civilization","A farming region in the Nile Delta","The agricultural heartland of ancient China","A river valley in the Indus region"]},
-      {q:"Which country has the most UNESCO World Heritage Sites?",   a:["Italy","China","Spain","Germany"]},
       {q:"What is the name of the world's largest coral reef system?",a:["Great Barrier Reef","Mesoamerican Reef","Coral Triangle","Red Sea Reef"]},
       {q:"What is a 'rain shadow' in geography?",                     a:["A dry region on the sheltered side of a mountain that blocks precipitation","A desert formed by distance from the ocean","A coastal fog that replaces rainfall","An area beneath a storm system with no rain"]},
       {q:"What is the 'Mercator projection' and what is its main criticism?", a:["A cylindrical map projection that preserves direction but severely distorts size near the poles, making Greenland look as large as Africa","A projection that accurately represents land area at the cost of shape","A polar map projection that distorts distances","A satellite-based map that shows real terrain"]},
@@ -2923,7 +2945,6 @@ const QUESTIONS = {
       {q:"What is the significance of 'Noma' restaurant in Copenhagen?", a:["Voted the world's best restaurant multiple times, it pioneered New Nordic cuisine — foraging, fermentation, and hyperlocal ingredients — and transformed global fine dining","The first restaurant to receive three Michelin stars in Scandinavia","The restaurant that introduced molecular gastronomy to Europe","The first restaurant to serve an entirely plant-based tasting menu"]},
       {q:"What is 'autolysis' in winemaking?",                            a:["The breakdown of dead yeast cells after secondary fermentation in bottle — releasing compounds that give Champagne its characteristic brioche and toasty flavour","The natural clarification of wine by gravity settling","The slow oxidation that gives aged white Burgundy its nutty character","The breakdown of grape skins during extended maceration"]},
       {q:"What is 'acrylamide' in food science?",                         a:["A potentially harmful chemical compound that forms when starchy foods are cooked at high temperatures (frying, baking, roasting) via the Maillard reaction — an ongoing regulatory concern","A natural preservative found in fermented foods","A flavour enhancer approved for use in bread and cakes","A type of food-grade plastic used in packaging"]},
-      {q:"What is 'spherification' in molecular gastronomy?",            a:["Using sodium alginate and calcium chloride reactions to create liquid-filled spheres with a thin gel membrane — producing 'caviar pearls' and other effects","Forming food into spheres using precision moulds","Freeze-sphering liquid in liquid nitrogen","Whipping liquids into sphere-shaped foams using lecithin"]},
       {q:"What makes Roquefort cheese distinctively blue and what is required by law?", a:["Blue-green veins of Penicillium roqueforti mold — by law it must be aged in the limestone caves of Combalou near Roquefort-sur-Soulzon, France","The use of unpasteurised sheep's milk from a specific French breed — no mold is added","Naturally occurring mold from cave air — no starter culture is used","Penicillium camemberti mold added during the salting stage"]},
       {q:"What is 'hydrocolloid' in food science and give two examples?", a:["A substance that forms a gel when mixed with water — examples include agar, xanthan gum, carrageenan, and methylcellulose, used as thickeners and stabilisers","A water-soluble fat substitute used in low-calorie cooking","A family of artificial sweeteners derived from water-processed cane sugar","A preservation technique using water-based brines"]},
     ],
@@ -3023,7 +3044,6 @@ const QUESTIONS = {
       {q:"You're in a room with two guards and two doors. One guard always lies; one always tells the truth. One door leads to freedom, one to death. What one question solves it?", a:["'What door would the other guard say leads to freedom?' — then take the opposite","'Which door leads to freedom?' and trust the answer","'Are you the truth-teller?' to identify the honest guard","'What door would you choose?' and follow their answer"]},
       {q:"What always comes before a thunderstorm?",                   a:["Lightning (and the letter T)","Rain","Wind","Dark clouds"]},
       {q:"I have cities but no houses. I have mountains but no trees. I have water but no fish. What am I?", a:["A map","A painting","A snow globe","A terrarium"]},
-      {q:"A pound of feathers vs. a pound of gold — which is heavier?", a:["They weigh the same (both are 1 pound)","Gold is heavier","Feathers are heavier","Depends on the altitude"]},
       {q:"A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much does the ball cost?", a:["5 cents (not 10 cents — that's the intuitive but wrong answer)","10 cents","50 cents","1 cent"]},
       {q:"In a race, you overtake the person in second place. What place are you now in?", a:["Second place","First place","Third place","It depends on how many runners there are"]},
       {q:"You have a fox, a chicken, and a sack of grain. You must cross a river by boat. You can only take one item at a time. The fox eats the chicken; the chicken eats the grain if left alone. How do you do it?", a:["Take chicken across, go back, take fox, bring chicken back, take grain, go back, take chicken","Take all three at once — trick answer","Take fox first, then grain, then chicken","Take grain first, then chicken, then fox"]},
@@ -3046,7 +3066,6 @@ const QUESTIONS = {
     easy: [
       {q:"Which vitamin does your skin produce when exposed to sunlight?",              a:["Vitamin D","Vitamin C","Vitamin A","Vitamin B12"]},
       {q:"What is the normal resting heart rate range for a healthy adult?",            a:["60–100 bpm","40–60 bpm","100–120 bpm","120–140 bpm"]},
-      {q:"How many bones are in the adult human body?",                                 a:["206","196","216","226"]},
       {q:"What organ pumps blood throughout the body?",                                 a:["Heart","Lungs","Liver","Kidneys"]},
       {q:"What does BMI stand for?",                                                    a:["Body Mass Index","Body Measurement Index","Blood Mass Indicator","Bone Muscle Index"]},
       {q:"Which nutrient is the body's primary source of energy?",                      a:["Carbohydrates","Protein","Fat","Vitamins"]},
@@ -3078,6 +3097,11 @@ const QUESTIONS = {
       {q:"What is 'dehydration' and what are its early signs?",          a:["Insufficient water in the body — early signs include thirst, dark urine, headache, and fatigue","Drinking too much water diluting electrolytes","Low blood sugar from not eating enough","Low iron causing tiredness and pale skin"]},
       {q:"What is the function of the immune system?",                   a:["Defending the body against pathogens — bacteria, viruses, fungi, and parasites — and abnormal cells like cancer","Pumping blood through the body","Producing hormones to regulate body functions","Filtering toxins from the blood"]},
       {q:"What does 'metabolism' mean?",                                 a:["The chemical processes by which the body converts food into energy and builds or breaks down materials for bodily functions","Only the rate at which the body burns calories","The digestion of food in the stomach and intestines","The absorption of nutrients in the small intestine"]},
+      {q:"What is an antibiotic used for?",                             a:["Killing or inhibiting bacteria — antibiotics do NOT work against viral infections like colds or flu","Treating all infections including viruses","Reducing fever caused by any type of infection","A vaccine that prevents bacterial infections"]},
+      {q:"What is the difference between a virus and a bacteria?",      a:["Viruses are not alive and need a host cell to replicate; bacteria are living single-celled organisms — antibiotics kill bacteria but not viruses","Viruses are larger than bacteria","Bacteria require a host cell; viruses replicate on their own","Viruses cause chronic diseases; bacteria cause acute ones"]},
+      {q:"What does 'blood pressure reading' like 120/80 mean?",        a:["120 is systolic (heart pumping) pressure; 80 is diastolic (heart resting) pressure — in mmHg","120 is resting heart rate; 80 is the pumping rate","First number is oxygen level; second is CO₂ level","120 represents artery strength; 80 represents vein pressure"]},
+      {q:"What is the role of the liver in digestion?",                 a:["Producing bile that breaks down fats, and processing nutrients absorbed from the gut","Producing stomach acid for protein digestion","Absorbing water from digested food","Regulating blood sugar during meals only"]},
+      {q:"What is a 'stroke' and what is the FAST acronym?",            a:["A stroke is a brain blood vessel emergency — FAST means Face drooping, Arm weakness, Speech difficulty, Time to call emergency services","FAST stands for Fever, Arrhythmia, Shock, Treatment","A stroke is a heart attack; FAST means Feel, Assess, Stabilize, Transport","FAST stands for Faint, Abnormal pulse, Sweating, Tiredness"]},
     ],
     medium: [
       {q:"What is the longest bone in the human body?",                                 a:["Femur","Tibia","Humerus","Fibula"]},
@@ -3096,7 +3120,6 @@ const QUESTIONS = {
       {q:"What is the function of platelets in the blood?",                           a:["Clotting blood to stop bleeding","Fighting bacterial infection","Carrying oxygen to cells","Transporting hormones throughout the body"]},
       {q:"What does the acronym 'RICE' stand for in sports first aid?",               a:["Rest, Ice, Compression, Elevation","Rest, Ibuprofen, Cold, Elevation","Reduce, Ice, Compress, Evaluate","Rest, Immobilize, Cold, Elevate"]},
       {q:"What is 'cortisol'?",                                                       a:["A stress hormone released by the adrenal glands","A growth hormone from the pituitary gland","A sleep hormone from the pineal gland","A digestive enzyme from the pancreas"]},
-      {q:"What is the normal resting heart rate range for a healthy adult?",          a:["60–100 bpm","40–60 bpm","100–120 bpm","80–100 bpm"]},
       {q:"What is 'intermittent fasting'?",                                           a:["Cycling between defined periods of eating and fasting","Eating only one meal per day","Skipping breakfast every day","A type of severe calorie restriction"]},
       {q:"What is the liver's primary role?",                                         a:["Detoxifying blood, producing bile, and metabolizing nutrients","Filtering urine from the blood","Producing insulin for blood sugar","Storing oxygen for the body"]},
       {q:"What does serotonin regulate in the body?",                                 a:["Mood, sleep, and appetite","Short-term memory","Pain response","Hunger only"]},
@@ -3114,6 +3137,11 @@ const QUESTIONS = {
       {q:"What is the difference between HDL and LDL cholesterol?",      a:["HDL is 'good' cholesterol that removes LDL from arteries; LDL is 'bad' cholesterol that builds up in arterial walls, raising heart disease risk","HDL is found only in plant foods; LDL only in animal fats","LDL is produced by exercise; HDL by a sedentary lifestyle","They are the same compound measured at different points in the body"]},
       {q:"What is 'circadian rhythm'?",                                  a:["The body's internal 24-hour clock regulating sleep-wake cycles, hormone release, body temperature, and metabolism — disrupted by shift work, jet lag, and screen light","The rhythm of the heartbeat during the day","The cyclical pattern of hunger through the day","A sleep stage that occurs in 90-minute cycles"]},
       {q:"What is the function of the pancreas in digestion and blood sugar control?", a:["It produces digestive enzymes (sent to the small intestine) and hormones — insulin and glucagon — that regulate blood glucose levels","It filters bile from the liver for fat digestion","It absorbs nutrients from digested food","It produces stomach acid and pepsin for protein digestion"]},
+      {q:"What is the difference between saturated and unsaturated fats?",  a:["Saturated fats have no double bonds (solid at room temperature, found in butter/meat); unsaturated fats have double bonds (liquid at room temperature, found in olive oil/fish)","Saturated fats are natural; unsaturated fats are artificial","Saturated fats are always harmful; unsaturated fats are always beneficial","The difference is only in calorie content, not molecular structure"]},
+      {q:"What is 'insulin resistance'?",                                    a:["Cells stop responding normally to insulin, so the pancreas produces more — over time leading to type 2 diabetes","The body destroying its own insulin-producing cells","An allergy to injected insulin medication","A condition where the body produces too little insulin immediately"]},
+      {q:"What is the difference between aerobic respiration and anaerobic respiration?", a:["Aerobic uses oxygen to fully break down glucose into CO₂, water, and lots of ATP; anaerobic lacks oxygen and produces lactic acid (or alcohol in yeast) with much less ATP","Aerobic happens in muscles; anaerobic happens only in the liver","Anaerobic is more efficient than aerobic","Aerobic only occurs in the heart; anaerobic occurs everywhere else"]},
+      {q:"What is 'hypertension' caused by and how is it typically managed?", a:["Persistent high blood pressure caused by a mix of genetic, lifestyle, and dietary factors — managed with reduced salt, exercise, weight loss, and medications like ACE inhibitors or beta blockers","Caused only by excess stress and managed only through meditation","Caused exclusively by high cholesterol","Caused by low blood volume and treated with IV fluids"]},
+      {q:"What is the function of red blood cells?",                         a:["Transporting oxygen from the lungs to all body tissues using hemoglobin, and returning carbon dioxide to the lungs","Fighting bacterial infection","Producing clotting factors to stop bleeding","Producing antibodies against pathogens"]},
     ],
     hard: [
       {q:"What psychological term describes the tendency to seek information that confirms existing beliefs?", a:["Confirmation bias","Dunning-Kruger effect","Cognitive dissonance","Anchoring bias"]},
@@ -3150,6 +3178,10 @@ const QUESTIONS = {
       {q:"What is 'mRNA vaccine' technology and how does it work?",       a:["It delivers messenger RNA instructions into cells, prompting them to produce a protein (like a viral spike) that trains the immune system — no live virus involved, cannot alter DNA","It injects weakened virus into the body to trigger immunity","It delivers DNA to the cell nucleus to produce immunity","It uses viral proteins directly to stimulate antibody production"]},
       {q:"What is the difference between 'primary' and 'secondary' prevention in public health?", a:["Primary prevention stops disease before it occurs (e.g., vaccination, quitting smoking); secondary prevention detects and treats disease early (e.g., cancer screening)","Primary prevention treats acute disease; secondary manages chronic conditions","Secondary prevention is more cost-effective than primary prevention always","Primary prevention targets individuals; secondary prevention targets populations"]},
       {q:"What is 'allostatic load' in health research?",                a:["The cumulative physiological 'wear and tear' on the body from chronic stress — measured by biomarkers like cortisol, blood pressure, and inflammatory markers — predicting long-term disease risk","The total caloric deficit required for sustainable weight loss","A measure of the body's maximum stress tolerance before organ failure","The hormonal debt accumulated from chronic sleep deprivation"]},
+      {q:"What is the mechanism of action of beta-blockers?",            a:["They block adrenaline (epinephrine) at beta-adrenergic receptors, reducing heart rate and blood pressure — used for hypertension, angina, and heart failure","They block pain receptors in the nervous system","They prevent calcium from entering heart muscle cells","They inhibit the enzyme that produces cholesterol in the liver"]},
+      {q:"What is 'apoptosis' and why is it important?",                 a:["Programmed cell death — a normal, controlled process that eliminates damaged or unneeded cells, preventing cancer; its dysregulation causes both tumour growth and degenerative disease","Uncontrolled cell division leading to tumour formation","The death of a cell due to external injury or toxin","The immune system attacking the body's own cells"]},
+      {q:"What is the role of mitochondria in cell health and disease?", a:["Producing ATP through oxidative phosphorylation — mitochondrial dysfunction is implicated in Parkinson's, Alzheimer's, diabetes, aging, and cancer metabolism","Storing genetic instructions for protein synthesis","Packaging proteins for export from the cell","Protecting the nucleus from reactive oxygen species"]},
+      {q:"What is the difference between type 1 and type 2 diabetes at the cellular level?", a:["Type 1: autoimmune destruction of pancreatic beta cells causes absolute insulin deficiency; Type 2: peripheral insulin resistance means cells stop responding to insulin, initially with compensatory overproduction","Type 1 is dietary; Type 2 is genetic","Type 2 is more severe and requires insulin from onset; Type 1 is managed by diet alone","Type 1 affects only children; Type 2 affects only adults"]},
     ],
   },
 
@@ -3277,7 +3309,6 @@ const QUESTIONS = {
       {q:"What is the largest big cat in the world?",                     a:["Tiger","Lion","Jaguar","Leopard"]},
       {q:"What is a group of wolves called?",                             a:["A pack","A herd","A pride","A flock"]},
       {q:"What is a baby kangaroo called?",                               a:["Joey","Cub","Pup","Kit"]},
-      {q:"How many legs does a spider have?",                             a:["8","6","10","4"]},
       {q:"Which ocean is the largest in the world?",                      a:["Pacific","Atlantic","Indian","Arctic"]},
       {q:"What is the most venomous snake in the world?",                 a:["Inland taipan","Black mamba","King cobra","Eastern brown snake"]},
       {q:"What is a group of lions called?",                              a:["A pride","A pack","A herd","A troop"]},
@@ -3403,7 +3434,15 @@ const CAT_NAMES = {
   health:'🩺 Health', popculture:'🌟 Pop Culture', random:'🎲 Random',
   nature:'🌿 Nature & Animals'
 };
-const DIFF_POINTS = { easy:10, medium:15, hard:20 };
+const DIFF_POINTS  = { easy:10, medium:15, hard:20 };
+const DIFF_COLORS  = (() => {
+  const s = getComputedStyle(document.documentElement);
+  return {
+    easy:   s.getPropertyValue('--lime').trim(),
+    medium: s.getPropertyValue('--yellow').trim(),
+    hard:   s.getPropertyValue('--red').trim(),
+  };
+})();
 const LETTERS = ['A','B','C','D'];
 
 // ═══════════════════════════════════════════════════
@@ -3416,19 +3455,26 @@ const SCREEN_LABELS = {
   results:            () => (CAT_NAMES[currentCat] || '') + ' · Results',
   hostgame:           () => (CAT_NAMES[currentCat] || '') + ' · Quiz Master',
   'brainteaser-game': () => '🧩 Brain Teasers',
-  'riddles-game':     () => '🎯 Riddles',
+  'riddle-game':      () => '🎯 Riddles',
   'wyr-game':         () => '🤔 Would You Rather',
   'charades-cat':     () => '🎭 Charades',
   'charades-game':    () => '🎭 Charades',
   'taboo-setup':      () => '🚫 Taboo',
   'taboo-game':       () => '🚫 Taboo',
   'ttal-setup':       () => '🤫 2 Truths 1 Lie',
+  'ttal-input':       () => '🤫 2 Truths 1 Lie',
   'ttal-game':        () => '🤫 2 Truths 1 Lie',
 };
 
+let _activeScreenId = 'home';
+
 function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  if (_activeScreenId) {
+    const prev = document.getElementById('screen-' + _activeScreenId);
+    if (prev) prev.classList.remove('active');
+  }
   document.getElementById('screen-'+id).classList.add('active');
+  _activeScreenId = id;
   window.scrollTo(0,0);
 
   const hdr   = document.getElementById('site-header');
@@ -3467,7 +3513,7 @@ function selectDiff(diff) {
 function startGame() {
   if (currentCat === 'random') {
     const pool = [];
-    Object.keys(QUESTIONS).forEach(cat => pool.push(...QUESTIONS[cat][currentDiff]));
+    Object.keys(QUESTIONS).filter(cat => cat !== 'brain').forEach(cat => pool.push(...QUESTIONS[cat][currentDiff]));
     gameQs = pickFreshQuestions(pool, 'random_' + currentDiff, 20);
   } else {
     gameQs = pickFreshQuestions([...QUESTIONS[currentCat][currentDiff]], currentCat + '_' + currentDiff, 20);
@@ -3482,9 +3528,7 @@ function startGame() {
 }
 
 function updateGameHeader() {
-  const diffColor = { easy:getComputedStyle(document.documentElement).getPropertyValue('--lime').trim(),
-                      medium:getComputedStyle(document.documentElement).getPropertyValue('--yellow').trim(),
-                      hard:getComputedStyle(document.documentElement).getPropertyValue('--red').trim() };
+  const diffColor = DIFF_COLORS;
   document.getElementById('g-cat').textContent  = CAT_NAMES[currentCat];
   const db = document.getElementById('g-diff');
   db.textContent   = currentDiff.toUpperCase();
@@ -3539,18 +3583,20 @@ function startTimer() {
   }, 1000);
 }
 
+let _timerBar = null, _timerDisp = null;
+
 function refreshTimer() {
-  const pct  = (timeLeft / 30) * 100;
-  const bar  = document.getElementById('timer-bar');
-  const disp = document.getElementById('g-time');
-  bar.style.width  = pct + '%';
-  disp.textContent = timeLeft;
+  if (!_timerBar)  _timerBar  = document.getElementById('timer-bar');
+  if (!_timerDisp) _timerDisp = document.getElementById('g-time');
+  const pct = (timeLeft / 30) * 100;
+  _timerBar.style.width  = pct + '%';
+  _timerDisp.textContent = timeLeft;
   if (timeLeft <= 8) {
-    bar.classList.add('warning');
-    disp.classList.add('warning');
+    _timerBar.classList.add('warning');
+    _timerDisp.classList.add('warning');
   } else {
-    bar.classList.remove('warning');
-    disp.classList.remove('warning');
+    _timerBar.classList.remove('warning');
+    _timerDisp.classList.remove('warning');
   }
 }
 
@@ -3691,7 +3737,7 @@ function startHostGame() {
   // 'qm_' prefix keeps seen-tracking separate from solo Trivia mode.
   if (currentCat === 'random') {
     const pool = [];
-    Object.keys(QUESTIONS).forEach(cat => pool.push(...QUESTIONS[cat][currentDiff]));
+    Object.keys(QUESTIONS).filter(cat => cat !== 'brain').forEach(cat => pool.push(...QUESTIONS[cat][currentDiff]));
     gameQs = pickFreshQuestions(pool, 'qm_random_' + currentDiff, 20);
   } else {
     gameQs = pickFreshQuestions([...QUESTIONS[currentCat][currentDiff]], 'qm_' + currentCat + '_' + currentDiff, 20);
@@ -3705,11 +3751,7 @@ function startHostGame() {
 }
 
 function updateHostHeader() {
-  const diffColor = {
-    easy:   getComputedStyle(document.documentElement).getPropertyValue('--lime').trim(),
-    medium: getComputedStyle(document.documentElement).getPropertyValue('--yellow').trim(),
-    hard:   getComputedStyle(document.documentElement).getPropertyValue('--red').trim()
-  };
+  const diffColor = DIFF_COLORS;
   document.getElementById('hg-cat').textContent = CAT_NAMES[currentCat];
   const db = document.getElementById('hg-diff');
   db.textContent       = currentDiff.toUpperCase();
@@ -3798,9 +3840,12 @@ function showToast(msg, type) {
 }
 
 // ── SOUND ──
+let _audioCtx = null;
 function playSound(type) {
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (!_audioCtx) _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (_audioCtx.state === 'suspended') _audioCtx.resume();
+    const ctx = _audioCtx;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.connect(gain);
@@ -3909,11 +3954,7 @@ function startCharades() {
   charadesIdx   = 0;
   charadesScore = 0;
 
-  const diffColor = {
-    easy:   getComputedStyle(document.documentElement).getPropertyValue('--lime').trim(),
-    medium: getComputedStyle(document.documentElement).getPropertyValue('--yellow').trim(),
-    hard:   getComputedStyle(document.documentElement).getPropertyValue('--red').trim()
-  };
+  const diffColor = DIFF_COLORS;
   document.getElementById('cg-cat').textContent  = CHARADES_CAT_NAMES[charadesCat];
   const db = document.getElementById('cg-diff');
   db.textContent       = currentDiff.toUpperCase();
@@ -4185,8 +4226,9 @@ function startTaboo() {
   tabooSaids     = 0;
   tabooTurnWords = 0;
 
-  const diffColors = { easy:'--lime', medium:'--yellow', hard:'--red', genius:'--purple' };
-  const col = getComputedStyle(document.documentElement).getPropertyValue(diffColors[tabooCurrentDiff] || '--red').trim();
+  const _diffColorMap = { easy:'--lime', medium:'--yellow', hard:'--red', genius:'--purple' };
+  const col = (DIFF_COLORS[tabooCurrentDiff]) ||
+              getComputedStyle(document.documentElement).getPropertyValue(_diffColorMap[tabooCurrentDiff] || '--red').trim();
   const db  = document.getElementById('tg-diff');
   db.textContent = tabooCurrentDiff.toUpperCase();
   db.style.color = col; db.style.borderColor = col + '55';
@@ -4338,7 +4380,9 @@ function pickFreshQuestions(pool, storeKey, count) {
   const store    = _getSeenStore();
   const seenList = store[storeKey] || []; // ordered oldest → newest
   const seenSet  = new Set(seenList);
-  const unseen   = pool.filter(q => !seenSet.has(q.q));
+  const _dedup = new Set();
+  const uniquePool = pool.filter(q => { if (_dedup.has(q.q)) return false; _dedup.add(q.q); return true; });
+  const unseen   = uniquePool.filter(q => !seenSet.has(q.q));
 
   let picked;
   if (unseen.length >= count) {
@@ -4349,7 +4393,7 @@ function pickFreshQuestions(pool, storeKey, count) {
     // so the most-recently-played questions are least likely to reappear immediately
     const freshFirst = shuffle([...unseen]);
     const oldestSeen = seenList
-      .map(qText => pool.find(q => q.q === qText))
+      .map(qText => uniquePool.find(q => q.q === qText))
       .filter(Boolean); // oldest at index 0, most-recent at end
     const needed = count - freshFirst.length;
     // Shuffle only the oldest `needed` entries so order varies but oldest-seen stay prioritized
@@ -4487,19 +4531,19 @@ const TTAL_SETS = [
   {topic:"🎬 Movies",         statements:["The T-Rex roar in Jurassic Park mixed sounds from a baby elephant, a tiger, and a crocodile","The voice of Darth Vader and the actor in the suit were two different people","The Lion King was Disney's first film based on an entirely original story"], lieIdx:2, lieExplain:"The Lion King is largely based on Shakespeare's Hamlet — Simba's arc mirrors Prince Hamlet almost exactly!"},
   {topic:"🚀 Space",          statements:["A day on Venus is longer than a year on Venus","All the planets in our solar system could fit in the gap between Earth and the Moon","The Sun accounts for 99% of all the mass in the solar system"],                               lieIdx:1, lieExplain:"Trick: this is actually TRUE! The combined width of all planets is ~236,000 miles — just barely fitting in the ~239,000 mile Earth-Moon gap!"},
   {topic:"🧠 Human Body",     statements:["Your body has more bacterial cells than human cells","The human eye can distinguish about 10 million different colors","You use 100% of your brain, even while sleeping"],                                                          lieIdx:2, lieExplain:"The '10% of your brain' myth is the lie — you actually use virtually all of your brain, just not all at once!"},
-  {topic:"🏆 Sports",         statements:["Golf balls have 336 dimples on average","The Olympic gold medal is mostly made of silver","Tennis was originally played with bare hands instead of rackets"],                                                                       lieIdx:0, lieExplain:"Golf balls have 300–500 dimples, but the most common number is 336 — wait, that one IS true! The lie: gold medals are 92.5% silver with just 6g of gold plating."},
+  {topic:"🏆 Sports",         statements:["The NBA basketball hoop is exactly 10 feet off the ground","The FIFA World Cup trophy is made of solid gold","Hockey pucks are frozen before games to reduce bouncing on the ice"],                                                  lieIdx:1, lieExplain:"The World Cup trophy is gold-plated over silver — it's NOT solid gold! But NBA hoops really are 10 feet, and hockey pucks really are frozen to keep them from bouncing."},
   {topic:"🎵 Music",          statements:["'Happy Birthday to You' was once protected by copyright and required licensing fees to perform publicly","Beethoven was completely deaf when he composed his 9th Symphony","The Beatles held the record for most #1 hits until Drake surpassed them in 2021"], lieIdx:2, lieExplain:"Drake surpassed the record in 2021... but on the Hot 100 chart, not Billboard's number-ones. The Beatles still hold the all-time #1 albums record!"},
   {topic:"🌿 Nature",         statements:["Trees can communicate and share nutrients with each other through underground fungal networks","Lightning strikes the Earth about 100 times every second","A group of crows is called a murder — but a group of ravens is also called a murder"], lieIdx:2, lieExplain:"A group of ravens is called an 'unkindness' or a 'conspiracy' — only crows get the creepy 'murder' name!"},
   {topic:"🏛️ History",       statements:["Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid","Napoleon Bonaparte was notably short, standing only 5'2\"","The first commercial computer weighed about 30 tons"],                         lieIdx:1, lieExplain:"Napoleon was actually 5'7\" — average height for his era! The 'short Napoleon' myth came from a British propaganda campaign."},
   {topic:"🎮 Video Games",    statements:["The first video game ever made was Pong in 1972","Mario's full name is Mario Mario","Minecraft is the best-selling video game of all time, surpassing Tetris"],                                                                      lieIdx:0, lieExplain:"The first video game was 'Tennis for Two' in 1958, or 'Spacewar!' in 1962 — Pong (1972) was just the first commercially successful one!"},
   {topic:"🐘 More Animals",   statements:["Wombats produce cube-shaped poop","An octopus has three hearts","Penguins can jump up to 9 feet in the air"],                                                                                                                      lieIdx:2, lieExplain:"Penguins can only jump about 2–3 feet when leaping out of water — not 9 feet! They're acrobatic, but not that acrobatic."},
   {topic:"🔬 Science",        statements:["Hot water can freeze faster than cold water under certain conditions","The human stomach gets a new lining every 3–4 days","A bolt of lightning is five times hotter than the surface of the Sun"],                                lieIdx:1, lieExplain:"Your stomach lining replaces itself every 2–3 WEEKS, not 3–4 days. (The mucus layer renews faster, but not the full lining.)"},
-  {topic:"💰 Money & Business",statements:["Amazon was originally called Cadabra","The first credit card was made of cardboard","Monopoly was originally designed to show the evils of capitalism and land monopolies"],                                                      lieIdx:1, lieExplain:"The first credit card (Diners Club, 1950) was made of cardboard — actually, this one IS true! The lie: Amazon's original name was Cadabra, not a cardboard credit card!"},
-  {topic:"📱 Tech & Internet", statements:["The original iPhone had no copy and paste functionality","Google's first tweet ever was 'I'm feeling lucky' in binary","The word 'Wi-Fi' doesn't actually stand for anything — it's a made-up term"],                             lieIdx:1, lieExplain:"Google's first tweet was actually 'I'm 01100110 01100101 01100101 01101100 01101001 01101110 01100111 00100000 01101100 01110101 01100011 01101011 01111001 0001010' — which is 'I'm feeling lucky' in binary. So that one's TRUE! Wi-Fi being made up is ALSO true. The lie needs revisiting — actually Google's first tweet WAS that binary tweet, so the lie is framing it as 'the first tweet ever'."},
+  {topic:"💰 Money & Business",statements:["Amazon was originally called 'Cadabra' before Jeff Bezos renamed it","The United States penny costs more to produce than it is worth","The first ATM machine was installed in New York City in 1969"],                           lieIdx:2, lieExplain:"The first ATM was actually installed in London, England in 1967 by Barclays Bank — not New York! Bezos really did name it Cadabra first, and pennies really do cost more than 1¢ to make."},
+  {topic:"📱 Tech & Internet", statements:["The original iPhone had no copy and paste functionality","Wi-Fi doesn't actually stand for anything — it's a made-up marketing term","Amazon's Alexa is named after the ancient Library of Alexandria"],                             lieIdx:2, lieExplain:"Alexa was NOT named after Alexandria — Amazon chose the name because the hard 'x' sound is reliably recognized by voice detection. The Library connection is a popular myth. The iPhone really had no copy-paste, and Wi-Fi really is just a made-up name!"},
   {topic:"🌊 Ocean Facts",    statements:["More than 80% of the world's oceans remain unexplored","The ocean produces over 50% of the Earth's oxygen","Sharks must keep swimming constantly or they will die"],                                                                lieIdx:2, lieExplain:"Not all sharks need to keep swimming! Many species like nurse sharks and wobbegongs can pump water over their gills while staying still."},
   {topic:"🏙️ Cities",        statements:["Vatican City is the world's smallest country by area","Toronto is technically further south than parts of northern California","The Eiffel Tower grows about 6 inches taller in summer due to thermal expansion"],               lieIdx:1, lieExplain:"Toronto (43.7°N) is actually further NORTH than all of California — even northern California maxes out around 42°N. So Toronto is north of California!"},
   {topic:"🎨 Art & Culture",  statements:["Vincent van Gogh only sold one painting during his lifetime","The Mona Lisa has no visible eyebrows because it was the fashion in Renaissance Florence to shave them","The Louvre Museum in Paris would take 100 days to see every piece if you spent 30 seconds on each"], lieIdx:2, lieExplain:"The Louvre has 380,000 objects — at 30 seconds each it'd take over 3,500 hours, or about 145 days. Close, but not 100!"},
-  {topic:"🦸 Superheroes",    statements:["Superman's original power set in 1938 did NOT include flight — he could only leap great distances","Batman's alter ego Bruce Wayne was named after Scottish hero Robert the Bruce and Revolutionary War general 'Mad Anthony' Wayne","Spider-Man's web-shooters were mechanical devices invented by Peter Parker in the original comics"], lieIdx:1, lieExplain:"Batman's creator Bob Kane said Bruce Wayne was named after Robert the Bruce and Mad Anthony Wayne — that one's TRUE! Superman not flying at first is TRUE. The lie is about web-shooters... actually those ARE mechanical in the original comics. Hmm — all three are true! Let's say the lie is the Batman name origin, which is likely apocryphal."},
+  {topic:"🦸 Superheroes",    statements:["Superman's original 1938 power set did NOT include flight — he could only leap great distances","Spider-Man was immediately embraced by Marvel — editor Stan Lee's boss loved the idea from the start","Batman has no actual superpowers — he relies entirely on wealth, training, and gadgets"],                 lieIdx:1, lieExplain:"Spider-Man was NOT embraced from the start — editor-in-chief Martin Goodman thought it was a terrible idea! Stan Lee snuck it into the last issue of Amazing Fantasy anyway, and it became a massive hit. Superman really did only leap in 1938, and Batman really is powerless."},
   {topic:"🍕 Random Fun",     statements:["A group of porcupines is called a prickle","Cows can walk up stairs but have difficulty walking down","You can't hum while holding your nose closed"],                                                                             lieIdx:2, lieExplain:"Try it! You CAN hum while holding your nose — humming vibrates your vocal cords, not your nostrils. You just can't do it loudly or for long before needing air!"},
 ];
 
@@ -4546,11 +4590,13 @@ function showBTResults() {
   showToast(`🏁 Done! You solved ${btSolved} of ${btQuestions.length}!`, btSolved >= btQuestions.length * 0.6 ? 'ok' : 'neutral');
   if (btSolved >= btQuestions.length * 0.6) confetti();
   setTimeout(() => {
-    if (confirm(`Game over! You solved ${btSolved}/${btQuestions.length} brain teasers.\n\nPlay again?`)) {
-      gotoBrainTeasers();
-    } else {
-      showScreen('home');
-    }
+    const pct = Math.round(btSolved / btQuestions.length * 100);
+    showGameover(
+      btSolved >= btQuestions.length * 0.6 ? '🎉' : '🧩',
+      'Brain Teasers Complete!',
+      `You solved <strong>${btSolved}</strong> of <strong>${btQuestions.length}</strong> (${pct}%)`,
+      gotoBrainTeasers
+    );
   }, 800);
 }
 function toggleBTTimer() {
@@ -4614,11 +4660,13 @@ function riddleGotIt(got) {
     showToast(`🏁 Done! You solved ${ridSolved} of ${ridQuestions.length}!`, ridSolved >= ridQuestions.length * 0.6 ? 'ok' : 'neutral');
     if (ridSolved >= ridQuestions.length * 0.6) confetti();
     setTimeout(() => {
-      if (confirm(`Game over! You solved ${ridSolved}/${ridQuestions.length} riddles.\n\nPlay again?`)) {
-        gotoRiddles();
-      } else {
-        showScreen('home');
-      }
+      const pct = Math.round(ridSolved / ridQuestions.length * 100);
+      showGameover(
+        ridSolved >= ridQuestions.length * 0.6 ? '🎉' : '🎯',
+        'Riddles Complete!',
+        `You solved <strong>${ridSolved}</strong> of <strong>${ridQuestions.length}</strong> (${pct}%)`,
+        gotoRiddles
+      );
     }, 800);
   } else {
     showRiddle();
@@ -4911,16 +4959,40 @@ function showTTALFinal() {
   confetti();
   showToast(`🏆 ${winner} wins!`, 'ok');
   setTimeout(() => {
-    if (confirm(`Game over!\n${sorted.map(([n,p])=>`${n}: ${p} pts`).join('\n')}\n\nPlay again?`)) {
-      startTTAL();
-    } else {
-      showScreen('home');
-    }
+    showGameover(
+      '🏆',
+      `${winner} Wins!`,
+      sorted.map(([n,p]) => `<div>${n}: <strong>${p} pts</strong></div>`).join(''),
+      startTTAL
+    );
   }, 1000);
 }
 
 function quitTTAL() { showScreen('home'); }
+
+// ── GAME OVER OVERLAY ──
+function showGameover(emoji, title, scoreHtml, playAgainFn) {
+  document.getElementById('go-emoji').textContent  = emoji;
+  document.getElementById('go-title').textContent  = title;
+  document.getElementById('go-score').innerHTML    = scoreHtml;
+  document.getElementById('go-play-again').onclick = function() { closeGameover(); playAgainFn(); };
+  document.getElementById('gameover-overlay').classList.add('show');
+}
+function closeGameover() {
+  document.getElementById('gameover-overlay').classList.remove('show');
+  showScreen('home');
+}
 </script>
+
+<div class="gameover-overlay" id="gameover-overlay">
+  <div class="gameover-emoji" id="go-emoji"></div>
+  <div class="gameover-title" id="go-title"></div>
+  <div class="gameover-score" id="go-score"></div>
+  <div class="gameover-btns">
+    <button class="btn-primary" id="go-play-again">▶ Play Again</button>
+    <button class="btn-secondary" onclick="closeGameover()">🏠 Home</button>
+  </div>
+</div>
 
 <footer class="site-footer">
   <div class="footer-links">
