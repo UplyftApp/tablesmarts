@@ -95,8 +95,8 @@
       background: linear-gradient(135deg, rgba(173,255,47,0.12) 0%, transparent 60%);
       opacity: 0; transition: opacity 0.3s;
     }
-    .game-card:hover:not(.disabled)::before { opacity: 1; }
-    .game-card:hover:not(.disabled) {
+    :where(html.can-hover) .game-card:hover:not(.disabled)::before { opacity: 1; }
+    :where(html.can-hover) .game-card:hover:not(.disabled) {
       border-color: var(--lime);
       transform: translateY(-10px);
       box-shadow: 0 24px 60px rgba(173,255,47,0.2);
@@ -129,7 +129,7 @@
     .bt-header-left .back-btn,
     .wyr-header-left .back-btn,
     .ttal-g-header-left .back-btn { margin-bottom: 0; margin-right: 8px; }
-    .back-btn:hover { border-color: var(--lime); color: var(--lime); }
+    :where(html.can-hover) .back-btn:hover { border-color: var(--lime); color: var(--lime); }
     .screen-title { font-family: 'Roboto Condensed', sans-serif; font-weight: 900; font-size: clamp(2rem, 6vw, 3.8rem); color: white; margin-bottom: 6px; }
     .screen-subtitle { color: rgba(255,255,255,0.68); font-size: 1rem; font-weight: 700; }
 
@@ -144,34 +144,34 @@
       cursor: pointer; transition: all 0.3s ease;
       border: 2px solid transparent; text-align: center;
     }
-    .cat-card:hover { transform: translateY(-7px) scale(1.04); }
+    :where(html.can-hover) .cat-card:hover { transform: translateY(-7px) scale(1.04); }
     .cat-card-icon { font-size: 2.6rem; margin-bottom: 12px; }
     .cat-card-name { font-weight: 900; font-size: 0.92rem; color: white; }
 
     .cat-science  { background: linear-gradient(135deg,rgba(0,212,255,.18),rgba(0,212,255,.04)); border-color:rgba(0,212,255,.3); }
-    .cat-science:hover  { border-color:var(--blue);  box-shadow:0 12px 40px rgba(0,212,255,.3); }
+    :where(html.can-hover) .cat-science:hover  { border-color:var(--blue);  box-shadow:0 12px 40px rgba(0,212,255,.3); }
     .cat-history  { background: linear-gradient(135deg,rgba(255,107,53,.18),rgba(255,107,53,.04)); border-color:rgba(255,107,53,.3); }
-    .cat-history:hover  { border-color:var(--orange); box-shadow:0 12px 40px rgba(255,107,53,.3); }
+    :where(html.can-hover) .cat-history:hover  { border-color:var(--orange); box-shadow:0 12px 40px rgba(255,107,53,.3); }
     .cat-movies   { background: linear-gradient(135deg,rgba(255,20,147,.18),rgba(255,20,147,.04)); border-color:rgba(255,20,147,.3); }
-    .cat-movies:hover   { border-color:var(--pink);  box-shadow:0 12px 40px rgba(255,20,147,.3); }
+    :where(html.can-hover) .cat-movies:hover   { border-color:var(--pink);  box-shadow:0 12px 40px rgba(255,20,147,.3); }
     .cat-sports   { background: linear-gradient(135deg,rgba(255,215,0,.18),rgba(255,215,0,.04)); border-color:rgba(255,215,0,.3); }
-    .cat-sports:hover   { border-color:var(--yellow); box-shadow:0 12px 40px rgba(255,215,0,.3); }
+    :where(html.can-hover) .cat-sports:hover   { border-color:var(--yellow); box-shadow:0 12px 40px rgba(255,215,0,.3); }
     .cat-geography{ background: linear-gradient(135deg,rgba(0,255,204,.18),rgba(0,255,204,.04)); border-color:rgba(0,255,204,.3); }
-    .cat-geography:hover{ border-color:var(--cyan);  box-shadow:0 12px 40px rgba(0,255,204,.3); }
+    :where(html.can-hover) .cat-geography:hover{ border-color:var(--cyan);  box-shadow:0 12px 40px rgba(0,255,204,.3); }
     .cat-music    { background: linear-gradient(135deg,rgba(191,0,255,.18),rgba(191,0,255,.04)); border-color:rgba(191,0,255,.3); }
-    .cat-music:hover    { border-color:var(--purple); box-shadow:0 12px 40px rgba(191,0,255,.3); }
+    :where(html.can-hover) .cat-music:hover    { border-color:var(--purple); box-shadow:0 12px 40px rgba(191,0,255,.3); }
     .cat-food     { background: linear-gradient(135deg,rgba(173,255,47,.18),rgba(173,255,47,.04)); border-color:rgba(173,255,47,.3); }
-    .cat-food:hover     { border-color:var(--lime);  box-shadow:0 12px 40px rgba(173,255,47,.3); }
+    :where(html.can-hover) .cat-food:hover     { border-color:var(--lime);  box-shadow:0 12px 40px rgba(173,255,47,.3); }
     .cat-brain    { background: linear-gradient(135deg,rgba(255,68,68,.18),rgba(255,68,68,.04)); border-color:rgba(255,68,68,.3); }
-    .cat-brain:hover    { border-color:var(--red);   box-shadow:0 12px 40px rgba(255,68,68,.3); }
+    :where(html.can-hover) .cat-brain:hover    { border-color:var(--red);   box-shadow:0 12px 40px rgba(255,68,68,.3); }
     .cat-health   { background: linear-gradient(135deg,rgba(0,200,140,.18),rgba(0,200,140,.04)); border-color:rgba(0,200,140,.3); }
-    .cat-health:hover   { border-color:#00C88C; box-shadow:0 12px 40px rgba(0,200,140,.3); }
+    :where(html.can-hover) .cat-health:hover   { border-color:#00C88C; box-shadow:0 12px 40px rgba(0,200,140,.3); }
     .cat-popculture { background: linear-gradient(135deg,rgba(255,80,200,.18),rgba(255,80,200,.04)); border-color:rgba(255,80,200,.3); }
-    .cat-popculture:hover { border-color:#FF50C8; box-shadow:0 12px 40px rgba(255,80,200,.3); }
+    :where(html.can-hover) .cat-popculture:hover { border-color:#FF50C8; box-shadow:0 12px 40px rgba(255,80,200,.3); }
     .cat-random   { background: linear-gradient(135deg,rgba(255,180,0,.18),rgba(255,180,0,.04)); border-color:rgba(255,180,0,.3); }
-    .cat-random:hover   { border-color:#FFB400; box-shadow:0 12px 40px rgba(255,180,0,.3); }
+    :where(html.can-hover) .cat-random:hover   { border-color:#FFB400; box-shadow:0 12px 40px rgba(255,180,0,.3); }
     .cat-nature   { background: linear-gradient(135deg,rgba(80,200,80,.18),rgba(80,200,80,.04)); border-color:rgba(80,200,80,.3); }
-    .cat-nature:hover   { border-color:#50C878; box-shadow:0 12px 40px rgba(80,200,80,.3); }
+    :where(html.can-hover) .cat-nature:hover   { border-color:#50C878; box-shadow:0 12px 40px rgba(80,200,80,.3); }
 
     /* ── DIFFICULTY ── */
     .difficulty { padding: 40px 20px; align-items: center; text-align: center; }
@@ -181,10 +181,10 @@
       border-radius: 28px; padding: 42px 32px; width: 220px;
       cursor: pointer; transition: all 0.3s ease; text-align: center;
     }
-    .diff-card:hover { transform: translateY(-10px); }
-    .diff-card-easy:hover   { border-color:var(--lime);   box-shadow:0 20px 60px rgba(173,255,47,.25); }
-    .diff-card-medium:hover { border-color:var(--yellow); box-shadow:0 20px 60px rgba(255,215,0,.25); }
-    .diff-card-hard:hover   { border-color:var(--red);    box-shadow:0 20px 60px rgba(255,68,68,.25); }
+    :where(html.can-hover) .diff-card:hover { transform: translateY(-10px); }
+    :where(html.can-hover) .diff-card-easy:hover   { border-color:var(--lime);   box-shadow:0 20px 60px rgba(173,255,47,.25); }
+    :where(html.can-hover) .diff-card-medium:hover { border-color:var(--yellow); box-shadow:0 20px 60px rgba(255,215,0,.25); }
+    :where(html.can-hover) .diff-card-hard:hover   { border-color:var(--red);    box-shadow:0 20px 60px rgba(255,68,68,.25); }
     .diff-icon { font-size: 3.2rem; margin-bottom: 14px; }
     .diff-name { font-family:'Roboto Condensed',sans-serif; font-size:2rem; font-weight:900; text-transform:uppercase; letter-spacing:2px; margin-bottom:8px; }
     .diff-name-easy   { color:var(--lime); }
@@ -258,7 +258,7 @@
       text-align:left; transition:all .2s ease;
       display:flex; align-items:center; gap:14px;
     }
-    .answer-btn:hover:not(:disabled) {
+    :where(html.can-hover) .answer-btn:hover:not(:disabled) {
       background:rgba(173,255,47,.1); border-color:var(--lime); transform:translateX(4px);
     }
     .answer-btn:disabled { cursor:default; }
@@ -310,14 +310,14 @@
       cursor:pointer; transition:all .2s;
       box-shadow:0 0 30px rgba(173,255,47,.4);
     }
-    .btn-primary:hover { transform:translateY(-4px); box-shadow:0 10px 40px rgba(173,255,47,.6); }
+    :where(html.can-hover) .btn-primary:hover { transform:translateY(-4px); box-shadow:0 10px 40px rgba(173,255,47,.6); }
     .btn-secondary {
       background:var(--card); color:white; border:2px solid var(--border);
       padding:16px 34px; border-radius:100px;
       font-family:'Nunito',sans-serif; font-size:1rem; font-weight:900;
       cursor:pointer; transition:all .2s;
     }
-    .btn-secondary:hover { border-color:var(--lime); color:var(--lime); transform:translateY(-4px); }
+    :where(html.can-hover) .btn-secondary:hover { border-color:var(--lime); color:var(--lime); transform:translateY(-4px); }
 
     /* ── TOAST ── */
     .toast {
@@ -333,10 +333,10 @@
     .toast.neutral { background:var(--orange); color:white; }
 
     /* ── TABOO HOME CARD ── */
-    .game-card.taboo-card:hover:not(.disabled)::before {
+    :where(html.can-hover) .game-card.taboo-card:hover:not(.disabled)::before {
       background: linear-gradient(135deg, rgba(255,68,68,0.14) 0%, transparent 60%);
     }
-    .game-card.taboo-card:hover:not(.disabled) {
+    :where(html.can-hover) .game-card.taboo-card:hover:not(.disabled) {
       border-color: var(--red); box-shadow: 0 24px 60px rgba(255,68,68,0.22);
     }
     .game-card.taboo-card .game-card-title { color: var(--red); }
@@ -358,7 +358,7 @@
       border-radius: 22px; padding: 26px 24px; cursor: pointer;
       text-align: left; transition: all .25s; position: relative;
     }
-    .taboo-mode-card:hover { border-color: rgba(255,68,68,.45); transform: translateY(-4px); }
+    :where(html.can-hover) .taboo-mode-card:hover { border-color: rgba(255,68,68,.45); transform: translateY(-4px); }
     .taboo-mode-card.selected {
       border-color: var(--red); background: rgba(255,68,68,0.09);
       box-shadow: 0 0 30px rgba(255,68,68,.15);
@@ -383,7 +383,7 @@
       font-family: 'Nunito', sans-serif; font-size: .95rem; font-weight: 900;
       color: rgba(255,255,255,.55); transition: all .2s;
     }
-    .taboo-diff-btn:hover { border-color: rgba(255,68,68,.4); color: white; transform: translateY(-2px); }
+    :where(html.can-hover) .taboo-diff-btn:hover { border-color: rgba(255,68,68,.4); color: white; transform: translateY(-2px); }
     .taboo-diff-btn.selected { border-color: var(--red); color: white; background: rgba(255,68,68,.1); }
     .taboo-start-btn {
       background: var(--red); color: white; border: none; padding: 20px 64px;
@@ -391,7 +391,7 @@
       font-weight: 900; cursor: pointer; transition: all .2s;
       box-shadow: 0 0 30px rgba(255,68,68,.35); letter-spacing: 1px;
     }
-    .taboo-start-btn:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(255,68,68,.6); }
+    :where(html.can-hover) .taboo-start-btn:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(255,68,68,.6); }
 
     /* ── TABOO GAME ── */
     .taboo-game { padding: 0; align-items: stretch; min-height: 100vh; }
@@ -445,11 +445,11 @@
       cursor: pointer; transition: all .2s; letter-spacing: 1px;
     }
     .taboo-btn-got  { background: rgba(57,255,20,.18); color: var(--neon); border: 2px solid rgba(57,255,20,.4); }
-    .taboo-btn-got:hover  { background: rgba(57,255,20,.3); border-color:var(--neon); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(57,255,20,.25); }
+    :where(html.can-hover) .taboo-btn-got:hover  { background: rgba(57,255,20,.3); border-color:var(--neon); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(57,255,20,.25); }
     .taboo-btn-skip { background: rgba(255,255,255,.07); color: rgba(255,255,255,.75); border: 2px solid rgba(255,255,255,.18); }
-    .taboo-btn-skip:hover { background: rgba(255,255,255,.14); border-color:rgba(255,255,255,.35); color:white; transform: translateY(-3px); }
+    :where(html.can-hover) .taboo-btn-skip:hover { background: rgba(255,255,255,.14); border-color:rgba(255,255,255,.35); color:white; transform: translateY(-3px); }
     .taboo-btn-taboo { background: rgba(255,68,68,.14); color: var(--red); border: 2px solid rgba(255,68,68,.4); }
-    .taboo-btn-taboo:hover { background: rgba(255,68,68,.26); border-color: var(--red); transform: translateY(-3px); }
+    :where(html.can-hover) .taboo-btn-taboo:hover { background: rgba(255,68,68,.26); border-color: var(--red); transform: translateY(-3px); }
     .taboo-score-row { display: flex; gap: 22px; font-size: .82rem; font-weight: 900; }
 
     /* Pass device overlay */
@@ -471,10 +471,10 @@
     .taboo-pass-hint { font-size: .95rem; color: rgba(255,255,255,.35); font-weight: 700; margin-bottom: 36px; }
 
     /* ── CHARADES HOME CARD ── */
-    .game-card.charades-card:hover:not(.disabled)::before {
+    :where(html.can-hover) .game-card.charades-card:hover:not(.disabled)::before {
       background: linear-gradient(135deg, rgba(255,107,53,0.14) 0%, transparent 60%);
     }
-    .game-card.charades-card:hover:not(.disabled) {
+    :where(html.can-hover) .game-card.charades-card:hover:not(.disabled) {
       border-color: var(--orange);
       box-shadow: 0 24px 60px rgba(255,107,53,0.22);
     }
@@ -483,21 +483,21 @@
     /* ── CHARADES CATEGORY SCREEN ── */
     .charades-cat { padding: 40px 20px; align-items: center; text-align: center; }
     .cat-charades-animals  { background:linear-gradient(135deg,rgba(173,255,47,.18),rgba(173,255,47,.04)); border-color:rgba(173,255,47,.3); }
-    .cat-charades-animals:hover  { border-color:var(--lime); box-shadow:0 12px 40px rgba(173,255,47,.3); }
+    :where(html.can-hover) .cat-charades-animals:hover  { border-color:var(--lime); box-shadow:0 12px 40px rgba(173,255,47,.3); }
     .cat-charades-movies   { background:linear-gradient(135deg,rgba(255,20,147,.18),rgba(255,20,147,.04)); border-color:rgba(255,20,147,.3); }
-    .cat-charades-movies:hover   { border-color:var(--pink); box-shadow:0 12px 40px rgba(255,20,147,.3); }
+    :where(html.can-hover) .cat-charades-movies:hover   { border-color:var(--pink); box-shadow:0 12px 40px rgba(255,20,147,.3); }
     .cat-charades-people   { background:linear-gradient(135deg,rgba(0,212,255,.18),rgba(0,212,255,.04)); border-color:rgba(0,212,255,.3); }
-    .cat-charades-people:hover   { border-color:var(--blue); box-shadow:0 12px 40px rgba(0,212,255,.3); }
+    :where(html.can-hover) .cat-charades-people:hover   { border-color:var(--blue); box-shadow:0 12px 40px rgba(0,212,255,.3); }
     .cat-charades-actions  { background:linear-gradient(135deg,rgba(255,107,53,.18),rgba(255,107,53,.04)); border-color:rgba(255,107,53,.3); }
-    .cat-charades-actions:hover  { border-color:var(--orange); box-shadow:0 12px 40px rgba(255,107,53,.3); }
+    :where(html.can-hover) .cat-charades-actions:hover  { border-color:var(--orange); box-shadow:0 12px 40px rgba(255,107,53,.3); }
     .cat-charades-food     { background:linear-gradient(135deg,rgba(255,215,0,.18),rgba(255,215,0,.04)); border-color:rgba(255,215,0,.3); }
-    .cat-charades-food:hover     { border-color:var(--yellow); box-shadow:0 12px 40px rgba(255,215,0,.3); }
+    :where(html.can-hover) .cat-charades-food:hover     { border-color:var(--yellow); box-shadow:0 12px 40px rgba(255,215,0,.3); }
     .cat-charades-places   { background:linear-gradient(135deg,rgba(0,255,204,.18),rgba(0,255,204,.04)); border-color:rgba(0,255,204,.3); }
-    .cat-charades-places:hover   { border-color:var(--cyan); box-shadow:0 12px 40px rgba(0,255,204,.3); }
+    :where(html.can-hover) .cat-charades-places:hover   { border-color:var(--cyan); box-shadow:0 12px 40px rgba(0,255,204,.3); }
     .cat-charades-songs    { background:linear-gradient(135deg,rgba(191,0,255,.18),rgba(191,0,255,.04)); border-color:rgba(191,0,255,.3); }
-    .cat-charades-songs:hover    { border-color:var(--purple); box-shadow:0 12px 40px rgba(191,0,255,.3); }
+    :where(html.can-hover) .cat-charades-songs:hover    { border-color:var(--purple); box-shadow:0 12px 40px rgba(191,0,255,.3); }
     .cat-charades-tv       { background:linear-gradient(135deg,rgba(255,68,68,.18),rgba(255,68,68,.04)); border-color:rgba(255,68,68,.3); }
-    .cat-charades-tv:hover       { border-color:var(--red); box-shadow:0 12px 40px rgba(255,68,68,.3); }
+    :where(html.can-hover) .cat-charades-tv:hover       { border-color:var(--red); box-shadow:0 12px 40px rgba(255,68,68,.3); }
 
     /* ── CHARADES GAME SCREEN ── */
     .charades-game { padding: 0; align-items: stretch; min-height: 100vh; }
@@ -574,9 +574,9 @@
       cursor: pointer; transition: all .2s; letter-spacing: 0.5px;
     }
     .charades-btn-correct { background: var(--neon); color: #000; box-shadow: 0 0 28px rgba(57,255,20,.35); }
-    .charades-btn-correct:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(57,255,20,.6); }
+    :where(html.can-hover) .charades-btn-correct:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(57,255,20,.6); }
     .charades-btn-skip { background: rgba(255,107,53,.1); color: var(--orange); border: 2px solid rgba(255,107,53,.4); }
-    .charades-btn-skip:hover { background: rgba(255,107,53,.22); border-color: var(--orange); transform: translateY(-4px); }
+    :where(html.can-hover) .charades-btn-skip:hover { background: rgba(255,107,53,.22); border-color: var(--orange); transform: translateY(-4px); }
 
     /* Progress bar */
     .charades-progress-bar { height: 4px; background: rgba(255,107,53,.15); flex-shrink: 0; }
@@ -589,10 +589,10 @@
     }
 
     /* ── QUIZ MASTER HOME CARD ── */
-    .game-card.qm-card:hover:not(.disabled)::before {
+    :where(html.can-hover) .game-card.qm-card:hover:not(.disabled)::before {
       background: linear-gradient(135deg, rgba(0,212,255,0.14) 0%, transparent 60%);
     }
-    .game-card.qm-card:hover:not(.disabled) {
+    :where(html.can-hover) .game-card.qm-card:hover:not(.disabled) {
       border-color: var(--blue);
       box-shadow: 0 24px 60px rgba(0,212,255,0.22);
     }
@@ -690,12 +690,12 @@
       background: var(--neon); color: #000;
       box-shadow: 0 0 28px rgba(57,255,20,.35);
     }
-    .host-btn-correct:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(57,255,20,.6); }
+    :where(html.can-hover) .host-btn-correct:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(57,255,20,.6); }
     .host-btn-skip {
       background: rgba(255,68,68,.1); color: var(--red);
       border: 2px solid rgba(255,68,68,.4);
     }
-    .host-btn-skip:hover { background: rgba(255,68,68,.22); border-color: var(--red); transform: translateY(-4px); }
+    :where(html.can-hover) .host-btn-skip:hover { background: rgba(255,68,68,.22); border-color: var(--red); transform: translateY(-4px); }
 
     .host-progress-bar {
       height: 4px; background: rgba(0,212,255,.15); flex-shrink: 0;
@@ -707,11 +707,11 @@
     /* ══════════════════════════════════════════
        BRAIN TEASERS / RIDDLES  (shared layout)
     ══════════════════════════════════════════ */
-    .game-card.bt-card:hover:not(.disabled)::before  { background:linear-gradient(135deg,rgba(191,0,255,.14) 0%,transparent 60%); }
-    .game-card.bt-card:hover:not(.disabled)          { border-color:var(--purple); box-shadow:0 24px 60px rgba(191,0,255,.22); }
+    :where(html.can-hover) .game-card.bt-card:hover:not(.disabled)::before  { background:linear-gradient(135deg,rgba(191,0,255,.14) 0%,transparent 60%); }
+    :where(html.can-hover) .game-card.bt-card:hover:not(.disabled)          { border-color:var(--purple); box-shadow:0 24px 60px rgba(191,0,255,.22); }
     .game-card.bt-card .game-card-title              { color:var(--purple); }
-    .game-card.rid-card:hover:not(.disabled)::before { background:linear-gradient(135deg,rgba(255,215,0,.14) 0%,transparent 60%); }
-    .game-card.rid-card:hover:not(.disabled)         { border-color:var(--yellow); box-shadow:0 24px 60px rgba(255,215,0,.22); }
+    :where(html.can-hover) .game-card.rid-card:hover:not(.disabled)::before { background:linear-gradient(135deg,rgba(255,215,0,.14) 0%,transparent 60%); }
+    :where(html.can-hover) .game-card.rid-card:hover:not(.disabled)         { border-color:var(--yellow); box-shadow:0 24px 60px rgba(255,215,0,.22); }
     .game-card.rid-card .game-card-title             { color:var(--yellow); }
 
     .bt-screen { flex-direction:column; align-items:center; padding:0; }
@@ -727,10 +727,10 @@
       font-family:'Nunito',sans-serif; font-size:.82rem; font-weight:800;
       transition:all .2s;
     }
-    .bt-timer-toggle:hover            { border-color:var(--purple); color:var(--purple); }
+    :where(html.can-hover) .bt-timer-toggle:hover            { border-color:var(--purple); color:var(--purple); }
     .bt-timer-toggle.active           { border-color:var(--purple); color:var(--purple); background:rgba(191,0,255,.1); }
     .bt-timer-toggle.rid              { }
-    .bt-timer-toggle.rid:hover        { border-color:var(--yellow); color:var(--yellow); }
+    :where(html.can-hover) .bt-timer-toggle.rid:hover        { border-color:var(--yellow); color:var(--yellow); }
     .bt-timer-toggle.rid.active       { border-color:var(--yellow); color:var(--yellow); background:rgba(255,215,0,.1); }
 
     .bt-body {
@@ -780,9 +780,9 @@
       letter-spacing:2px; text-transform:uppercase;
       box-shadow:0 0 28px rgba(191,0,255,.4); transition:all .2s;
     }
-    .bt-reveal-btn:hover  { transform:translateY(-3px); box-shadow:0 0 40px rgba(191,0,255,.6); }
+    :where(html.can-hover) .bt-reveal-btn:hover  { transform:translateY(-3px); box-shadow:0 0 40px rgba(191,0,255,.6); }
     .bt-reveal-btn.yellow { background:var(--yellow); color:#000; box-shadow:0 0 28px rgba(255,215,0,.4); }
-    .bt-reveal-btn.yellow:hover { box-shadow:0 0 40px rgba(255,215,0,.6); }
+    :where(html.can-hover) .bt-reveal-btn.yellow:hover { box-shadow:0 0 40px rgba(255,215,0,.6); }
     .bt-got-row  { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
     .bt-got-btn  {
       padding:14px 28px; border-radius:100px; border:none; cursor:pointer;
@@ -790,9 +790,9 @@
       letter-spacing:2px; text-transform:uppercase; transition:all .2s;
     }
     .bt-got-btn.yes  { background:rgba(173,255,47,.18); color:var(--lime); border:2px solid var(--lime); }
-    .bt-got-btn.yes:hover  { background:rgba(173,255,47,.3); transform:translateY(-2px); }
+    :where(html.can-hover) .bt-got-btn.yes:hover  { background:rgba(173,255,47,.3); transform:translateY(-2px); }
     .bt-got-btn.skip { background:rgba(255,255,255,.07); color:rgba(255,255,255,.5); border:2px solid var(--border); }
-    .bt-got-btn.skip:hover { border-color:rgba(255,255,255,.3); color:white; transform:translateY(-2px); }
+    :where(html.can-hover) .bt-got-btn.skip:hover { border-color:rgba(255,255,255,.3); color:white; transform:translateY(-2px); }
     .bt-footer { font-family:'Nunito',sans-serif; font-size:.95rem; font-weight:800; color:rgba(255,255,255,.4); }
     .bt-footer span { font-family:'Roboto Condensed',sans-serif; font-size:1.6rem; font-weight:900; color:var(--purple); }
     .bt-footer.yellow span { color:var(--yellow); }
@@ -800,8 +800,8 @@
     /* ══════════════════════════════════════════
        WOULD YOU RATHER
     ══════════════════════════════════════════ */
-    .game-card.wyr-card:hover:not(.disabled)::before { background:linear-gradient(135deg,rgba(255,20,147,.14) 0%,transparent 60%); }
-    .game-card.wyr-card:hover:not(.disabled)         { border-color:var(--pink); box-shadow:0 24px 60px rgba(255,20,147,.22); }
+    :where(html.can-hover) .game-card.wyr-card:hover:not(.disabled)::before { background:linear-gradient(135deg,rgba(255,20,147,.14) 0%,transparent 60%); }
+    :where(html.can-hover) .game-card.wyr-card:hover:not(.disabled)         { border-color:var(--pink); box-shadow:0 24px 60px rgba(255,20,147,.22); }
     .game-card.wyr-card .game-card-title             { color:var(--pink); }
 
     .wyr-screen { flex-direction:column; align-items:center; padding:0; }
@@ -832,11 +832,11 @@
       display:flex; flex-direction:column; align-items:center; gap:14px;
       min-height:220px; justify-content:center;
     }
-    .wyr-opt:hover:not(:disabled):not(.voted):not(.wyr-voted-a):not(.wyr-voted-b) {
+    :where(html.can-hover) .wyr-opt:hover:not(:disabled):not(.voted):not(.wyr-voted-a):not(.wyr-voted-b) {
       transform:translateY(-8px);
     }
-    .wyr-opt-a:hover:not(:disabled) { border-color:var(--blue);  box-shadow:0 20px 50px rgba(0,212,255,.25); }
-    .wyr-opt-b:hover:not(:disabled) { border-color:var(--pink);  box-shadow:0 20px 50px rgba(255,20,147,.25); }
+    :where(html.can-hover) .wyr-opt-a:hover:not(:disabled) { border-color:var(--blue);  box-shadow:0 20px 50px rgba(0,212,255,.25); }
+    :where(html.can-hover) .wyr-opt-b:hover:not(:disabled) { border-color:var(--pink);  box-shadow:0 20px 50px rgba(255,20,147,.25); }
     .wyr-opt-a.selected { border-color:var(--blue);  background:rgba(0,212,255,.1); box-shadow:0 0 40px rgba(0,212,255,.2); }
     .wyr-opt-b.selected { border-color:var(--pink);  background:rgba(255,20,147,.1); box-shadow:0 0 40px rgba(255,20,147,.2); }
     .wyr-opt-letter {
@@ -880,13 +880,13 @@
       letter-spacing:2px; text-transform:uppercase;
       box-shadow:0 0 28px rgba(255,20,147,.4); transition:all .2s;
     }
-    .wyr-next-btn:hover { transform:translateY(-3px); box-shadow:0 0 44px rgba(255,20,147,.6); }
+    :where(html.can-hover) .wyr-next-btn:hover { transform:translateY(-3px); box-shadow:0 0 44px rgba(255,20,147,.6); }
 
     /* ══════════════════════════════════════════
        TWO TRUTHS AND A LIE
     ══════════════════════════════════════════ */
-    .game-card.ttal-card:hover:not(.disabled)::before { background:linear-gradient(135deg,rgba(0,255,204,.14) 0%,transparent 60%); }
-    .game-card.ttal-card:hover:not(.disabled)         { border-color:var(--cyan); box-shadow:0 24px 60px rgba(0,255,204,.22); }
+    :where(html.can-hover) .game-card.ttal-card:hover:not(.disabled)::before { background:linear-gradient(135deg,rgba(0,255,204,.14) 0%,transparent 60%); }
+    :where(html.can-hover) .game-card.ttal-card:hover:not(.disabled)         { border-color:var(--cyan); box-shadow:0 24px 60px rgba(0,255,204,.22); }
     .game-card.ttal-card .game-card-title             { color:var(--cyan); }
 
     .ttal-setup { justify-content:center; padding:40px 20px; align-items:center; text-align:center; }
@@ -899,7 +899,7 @@
       padding:36px 24px; cursor:pointer; text-align:center; position:relative;
       transition:all .3s;
     }
-    .ttal-mode-card:hover   { border-color:rgba(0,255,204,.4); transform:translateY(-6px); }
+    :where(html.can-hover) .ttal-mode-card:hover   { border-color:rgba(0,255,204,.4); transform:translateY(-6px); }
     .ttal-mode-card.selected{ border-color:var(--cyan); background:rgba(0,255,204,.08); }
     .ttal-mode-check {
       position:absolute; top:12px; right:16px;
@@ -917,7 +917,7 @@
       font-size:1.4rem; font-family:'Nunito',sans-serif; font-weight:900;
       transition:all .2s; display:flex; align-items:center; justify-content:center;
     }
-    .ttal-count-btn:hover { border-color:var(--cyan); color:var(--cyan); }
+    :where(html.can-hover) .ttal-count-btn:hover { border-color:var(--cyan); color:var(--cyan); }
     .ttal-count-num {
       font-family:'Roboto Condensed',sans-serif; font-size:2rem; font-weight:900;
       color:var(--cyan); min-width:36px; text-align:center;
@@ -929,7 +929,7 @@
       letter-spacing:2px; text-transform:uppercase;
       box-shadow:0 0 32px rgba(0,255,204,.4); transition:all .2s;
     }
-    .ttal-start-btn:hover { transform:translateY(-3px); box-shadow:0 0 48px rgba(0,255,204,.6); }
+    :where(html.can-hover) .ttal-start-btn:hover { transform:translateY(-3px); box-shadow:0 0 48px rgba(0,255,204,.6); }
 
     /* TTAL input screen */
     .ttal-input-screen { flex-direction:column; align-items:center; padding:40px 20px; }
@@ -969,7 +969,7 @@
       letter-spacing:2px; text-transform:uppercase;
       box-shadow:0 0 28px rgba(0,255,204,.4); transition:all .2s;
     }
-    .ttal-submit-btn:hover { transform:translateY(-3px); }
+    :where(html.can-hover) .ttal-submit-btn:hover { transform:translateY(-3px); }
 
     /* TTAL game screen */
     .ttal-game-screen { flex-direction:column; align-items:center; padding:0; }
@@ -994,7 +994,7 @@
       display:flex; align-items:center; gap:18px; transition:all .25s;
       text-align:left;
     }
-    .ttal-stmt-card:hover:not(:disabled) { border-color:var(--cyan); transform:translateX(4px); }
+    :where(html.can-hover) .ttal-stmt-card:hover:not(:disabled) { border-color:var(--cyan); transform:translateX(4px); }
     .ttal-stmt-num {
       font-family:'Orbitron',sans-serif; font-size:1.1rem; font-weight:900;
       color:var(--cyan); flex-shrink:0; width:32px; text-align:center;
@@ -1133,7 +1133,7 @@
       text-transform: uppercase;
       transition: color 0.2s;
     }
-    .footer-links a:hover { color: var(--lime); }
+    :where(html.can-hover) .footer-links a:hover { color: var(--lime); }
     .footer-coffee {
       display: inline-flex; align-items: center; gap: 7px;
       background: rgba(255,215,0,0.12);
@@ -1148,7 +1148,7 @@
       letter-spacing: 0.3px;
       transition: all 0.2s;
     }
-    .footer-coffee:hover {
+    :where(html.can-hover) .footer-coffee:hover {
       background: rgba(255,215,0,0.22);
       border-color: rgba(255,215,0,0.7);
       color: var(--yellow);
@@ -1179,7 +1179,7 @@
       border: 1px solid rgba(255,255,255,0.1);
       transition: opacity 0.2s, transform 0.15s;
     }
-    .ad-slot:hover { opacity: 0.9; transform: translateY(-1px); }
+    :where(html.can-hover) .ad-slot:hover { opacity: 0.9; transform: translateY(-1px); }
     .amz-banner {
       display: flex; align-items: center; gap: 18px;
       padding: 12px 22px; height: 90px; box-sizing: border-box;
@@ -1237,7 +1237,7 @@
       letter-spacing: 0.5px; text-transform: uppercase; padding: 3px 5px;
       transition: color 0.2s;
     }
-    .ad-close-btn:hover { color: rgba(255,255,255,0.55); }
+    :where(html.can-hover) .ad-close-btn:hover { color: rgba(255,255,255,0.55); }
     .ad-dev-restore {
       position: fixed; bottom: 14px; right: 14px; z-index: 901;
       background: rgba(173,255,47,0.1);
@@ -1249,7 +1249,7 @@
       opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
     .ad-dev-restore.ad-restore-visible { opacity: 1; pointer-events: auto; }
-    .ad-dev-restore:hover { background: rgba(173,255,47,0.18); }
+    :where(html.can-hover) .ad-dev-restore:hover { background: rgba(173,255,47,0.18); }
 
     /* ── Game Over Overlay ── */
     .gameover-overlay {
@@ -3536,6 +3536,24 @@ function updateGameHeader() {
   db.style.borderColor = (diffColor[currentDiff]||'white') + '55';
 }
 
+// ── HOVER GLOW ──
+// Hover styles only show while a real mouse is moving over the page. Touch never
+// turns them on, and each new question turns them off until the mouse moves again,
+// so no answer looks picked before anyone picks it.
+let _hoverX = null, _hoverY = null, _mouseX = 0, _mouseY = 0;
+function clearHover() {
+  document.documentElement.classList.remove('can-hover');
+  _hoverX = _mouseX; _hoverY = _mouseY;
+}
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') { clearHover(); return; }
+  _mouseX = e.clientX; _mouseY = e.clientY;
+  if (_hoverX !== null && Math.hypot(_mouseX - _hoverX, _mouseY - _hoverY) < 6) return;
+  _hoverX = null;
+  document.documentElement.classList.add('can-hover');
+}, { passive: true });
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') clearHover(); }, { passive: true });
+
 function showQuestion() {
   if (currentQIdx >= gameQs.length) { showResults(); return; }
 
@@ -3557,7 +3575,8 @@ function showQuestion() {
   document.getElementById('g-qtext').textContent  = q.q;
   document.getElementById('g-prog').textContent   = `Q ${currentQIdx+1}/${total}`;
 
-  // Blur any focused element so no button carries highlight state into the new question
+  // Clear hover and focus so no button carries highlight state into the new question
+  clearHover();
   if (document.activeElement) document.activeElement.blur();
 
   const grid = document.getElementById('g-answers');
@@ -4707,6 +4726,7 @@ function gotoWYR() {
   showWYR();
 }
 function showWYR() {
+  clearHover();
   const p = wyrPrompts[wyrIdx];
   document.getElementById('wyr-text-a').textContent = p.a;
   document.getElementById('wyr-text-b').textContent = p.b;
@@ -4869,6 +4889,7 @@ function showTTALRound() {
 }
 
 function renderTTALStatements(statements, lieIdx) {
+  clearHover();
   const list = document.getElementById('ttal-stmt-list');
   list.innerHTML = '';
   statements.forEach((s, i) => {
@@ -5006,7 +5027,7 @@ function closeGameover() {
   </a>
   <div class="footer-copy">© <span id="footer-year"></span> TableSmarts. All rights reserved.</div>
   <!-- App version: raise this with every update that goes live -->
-  <div class="footer-copy" id="app-version">v1.3</div>
+  <div class="footer-copy" id="app-version">v1.4</div>
 </footer>
 <script>
   document.getElementById('footer-year').textContent = Math.max(2027, new Date().getFullYear());
